@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>De parte de José · 2026 → 2027</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="lienzo"></canvas>
+
+  <!-- Pantalla 1: Tipo login -->
+  <section class="pantalla activa" id="pantallaLogin">
+    <div class="tarjeta tarjeta-login">
+      <p class="de-parte">De parte de José</p>
+      <h1>Para:</h1>
+      <form id="formLogin">
+        <label class="sr-only" for="inputPara">Escribe un nombre</label>
+        <input
+          id="inputPara"
+          type="text"
+          placeholder="Escribe tu nombre..."
+          maxlength="40"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn-primario">Entrar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- HUD superior -->
+  <div class="hud oculto" id="hud">
+    <button id="btnPausaScroll" type="button">Pausar lectura</button>
+    <button id="btnLanzar" type="button">Lanzar salva</button>
+    <button id="btnAudio" type="button">Silenciar audio</button>
+  </div>
+
+  <!-- Pantalla 2: Cuadrito a un lado + carta larga subiendo al costado -->
+  <section class="pantalla" id="pantalla2026">
+    <div class="layout-lateral">
+      <aside class="tarjeta panel-lateral">
+        <span class="etiqueta">Cápsula 2026 → 2027</span>
+        <h2 id="saludoLateral">Hola</h2>
+        <p class="subtitulo-rol" id="subtituloPersona">Un detalle hecho con cariño</p>
+
+        <div class="caja-recuerdo">
+          <label for="inputRecuerdo">Escribe un momento lindo que hayamos compartido</label>
+          <textarea
+            id="inputRecuerdo"
+            rows="4"
+            maxlength="320"
+            placeholder="Escribe aquí un recuerdo de este año..."
+          ></textarea>
+          <div class="acciones-fila">
+            <button id="btnAvanzar2027" type="button" class="btn-primario" disabled>
+              Guardar y pasar a 2027
+            </button>
+          </div>
+        </div>
+
+        <div class="acciones-fila compacta">
+          <button id="btnReiniciarCarta" type="button">Volver a subir carta</button>
+          <button id="btnCambiarDesde2026" type="button">Cambiar "Para"</button>
+        </div>
+
+        <p class="firma-pequena">De parte de José, con cariño</p>
+      </aside>
+
+      <main class="ventana-carta" aria-label="Mensaje personal que sube poco a poco">
+        <div class="pista-carta" id="pistaCarta">
+          <article class="carta-larga" id="contenidoCarta"></article>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- Pantalla 3: Bienvenido 2027 -->
+  <section class="pantalla" id="pantalla2027">
+    <div class="tarjeta tarjeta-ancha">
+      <span class="etiqueta">Un nuevo comienzo</span>
+      <h2 id="titulo2027">Bienvenido 2027</h2>
+      <p class="texto-carta" id="mensaje2027Personal">
+        Que este 2027 venga cargado de calma, salud, sueños cumplidos y muchísimos días más para seguir celebrando lo que somos.
+      </p>
+
+      <blockquote class="recuerdo-mostrado">
+        <span>El momento lindo que compartiste:</span>
+        <p id="textoRecuerdoGuardado"></p>
+      </blockquote>
+
+      <div class="acciones-fila centradas">
+        <button id="btnVolver2026" type="button">Volver a leer mi carta</button>
+        <button id="btnCambiarNombre" type="button">Cambiar "Para"</button>
+      </div>
+
+      <p class="firma-final">De parte de José, con cariño</p>
+    </div>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
